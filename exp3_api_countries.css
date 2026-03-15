@@ -1,0 +1,31 @@
+table {
+  border-collapse: collapse;
+  width: 80%;
+  margin: 20px auto;
+  background: #f9f9f9;
+}
+th, td {
+  border: 1px solid #ccc;
+  padding: 10px 15px;
+  text-align: center;
+}
+th {
+  background: #0074D9;
+  color: #fff;
+}
+td img {
+  width: 40px;
+  height: 30px;
+  object-fit: contain;
+  border: 1px solid #ddd;
+  background: #fff;
+}
+h2 {
+  text-align: center;
+  color: #0074D9;
+  margin-top: 30px;
+}
+#countries-container {
+  display: flex;
+  justify-content: center;
+}

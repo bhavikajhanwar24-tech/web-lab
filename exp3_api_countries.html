@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Countries</title>
+        <link rel="stylesheet" href="exp3_api_countries.css">
+        <style>
+            #countries-container {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 14px;      
+            }
+        </style>
+</head>
+<body>
+        <h2>First 5 Countries</h2>
+        <div id="countries-container"></div>
+        <script>
+        fetch('https://restcountries.com/v3.1/all?fields=name,capital,population,region,flags')
+            .then(response => response.json())
+            .then(data => {
+                data.sort((a, b) => a.name.common.localeCompare(b.name.common));
+                const firstFive = data.slice(0, 5);
+                const container = document.getElementById('countries-container');
+                let html = '';
+                firstFive.forEach(country => {
+                    html += `<div style=\"padding: 12px; border: 1px solid #ccc; border-radius: 8px; max-width: 350px; background: #f9f9f9; width: 100%; box-sizing: border-box;\">
+                        <img src=\"${country.flags && country.flags.png ? country.flags.png : ''}\" alt=\"Flag of ${country.name.common}\" style=\"width:40px;height:30px;vertical-align:middle;margin-right:10px;border:1px solid #ddd;background:#fff;\">
+                        <strong>${country.name.common}</strong><br>
+                        <span>Capital: ${country.capital ? country.capital[0] : 'N/A'}</span><br>
+                        <span>Population: ${country.population.toLocaleString()}</span><br>
+                        <span>Region: ${country.region}</span>
+                    </div>`;
+                });
+                container.innerHTML = html;
+            })
+            .catch(error => {
+                document.getElementById('countries-container').textContent = 'Error loading data.';
+            });
+        </script>
+</body>
+</html>

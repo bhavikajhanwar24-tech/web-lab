@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>user api</title>
+    <link rel="stylesheet" href="user_api.css">
+</head>
+<body>
+        <h2>Random User </h2>
+        <div id="user-container" style="display:flex;flex-direction:column;align-items:center;margin-top:24px;"></div>
+        <script>
+        fetch('https://randomuser.me/api/')
+            .then(response => response.json())
+            .then(data => {
+                const user = data.results[0];
+                const container = document.getElementById('user-container');
+                container.innerHTML = `
+                    <img src="${user.picture.large}" alt="Profile Picture" style="width:80px;height:80px;border-radius:50%;border:2px solid #0074D9;margin-bottom:12px;">
+                    <strong>Name:</strong> ${user.name.title} ${user.name.first} ${user.name.last}<br>
+                    <strong>Email:</strong> ${user.email}<br>
+                    <strong>Country:</strong> ${user.location.country}
+                `;
+            })
+            .catch(error => {
+                document.getElementById('user-container').textContent = 'Error loading user data.';
+            });
+        </script>
+</body>
+</html>

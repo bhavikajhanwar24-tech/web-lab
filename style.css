@@ -1,0 +1,72 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f2f2;
+}
+
+.resume {
+  width: 100%;
+  min-height: 100vh;
+  background: white;
+}
+
+.header {
+  text-align: center;
+  padding: 20px;
+}
+
+.header h1 {
+  margin: 0;
+  color: purple;
+  letter-spacing: 3px;
+}
+
+.header p {
+  margin: 5px 0 0;
+  color: gray;
+}
+
+.main {
+  display: flex;
+}
+
+.left {
+  width: 35%;
+  padding: 20px;
+  border-right: 1px solid #ccc;
+  background: #fafafa;
+}
+
+.right {
+  width: 65%;
+  padding: 20px;
+}
+
+h2 {
+  letter-spacing: 2px;
+  font-size: 18px;
+}
+
+ul {
+  padding-left: 20px;
+}
+
+@media (max-width: 900px) {
+  .main {
+    flex-direction: column;
+  }
+
+  .left, .right {
+    width: 100%;
+  }
+}
+
+@media (max-width: 500px) {
+  .header h1 {
+    font-size: 24px;
+  }
+
+  h2 {
+    font-size: 16px;
+  }
+}
